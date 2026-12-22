@@ -1,0 +1,26 @@
+original (Fraction(2832369, 417149485), (0,), 64) 14/95 (Fraction(1736888507830319, 56317350695900938083), (0,), 61) 961/96696
+base 125/3072384 (Fraction(44290683297, 7173161056172), (0,), 9) 1/144
+individual enumeration, mixed differences and deletion tests OK
+linear 2 16 max (1,) 39 TV 0.00125832 R 0.0111111 ratio 8.83011
+linear 2 64 max (1,) 39 TV 7.93017e-05 R 0.0111111 ratio 140.112 slope 0.99700
+linear 2 256 max (1,) 39 TV 4.95893e-06 R 0.0111111 ratio 2240.62 slope 0.99981
+linear 2 1024 max (1,) 39 TV 3.09943e-07 R 0.0111111 ratio 35848.8 slope 0.99999
+four 2 16 max (0,) 39 TV 3.71278e-05 R 2.0687e-05 ratio 0.557182
+four 2 64 max (0,) 39 TV 1.78178e-07 R 3.65803e-05 ratio 205.302 slope 2.13135
+four 2 256 max (0,) 39 TV 7.28491e-10 R 1.21928e-05 ratio 16737.1 slope 1.58729
+four 2 1024 max (0,) 39 TV 2.87738e-12 R 3.24657e-06 ratio 1.12831e+06 slope 1.51874
+double 3 16 max (3,) 31 TV 2.04224e-06 R 7.2085e-05 ratio 35.2971
+double 3 64 max (3,) 30 TV 8.30654e-09 R 1.84539e-05 ratio 2221.61 slope 1.49398
+double 3 256 max (3,) 30 TV 3.26754e-11 R 4.64105e-06 ratio 142035 slope 1.49962
+double 3 1024 max (3,) 30 TV 1.27835e-13 R 1.162e-06 ratio 9.08984e+06 slope 1.49998
+rotate 3 16 max (0,) 39 TV 2.52293e-09 R 5.17379e-07 ratio 205.071
+rotate 3 64 max (0,) 39 TV 8.02387e-13 R 3.23362e-08 ratio 40300 slope 1.26975
+rotate 3 256 max (0,) 39 TV 2.07283e-16 R 2.02101e-09 ratio 9.75e+06 slope 1.31975
+rotate 3 1024 max (0,) 39 TV 5.13016e-20 R 1.26313e-10 ratio 2.46217e+09 slope 1.33005
+rotate 4 16 max (0,) 39 TV 1.93067e-09 R 2.50229e-07 ratio 129.608
+rotate 4 64 max (0,) 39 TV 6.36556e-13 R 1.56393e-08 ratio 24568.7 slope 1.26109
+rotate 4 256 max (0,) 39 TV 1.655e-16 R 9.77459e-10 ratio 5.9061e+06 slope 1.31821
+rotate 4 1024 max (0,) 39 TV 4.10214e-20 R 6.10912e-11 ratio 1.48925e+09 slope 1.32969
+joint parameters checked 16
+joint parameters checked 256
+joint parameters checked 4096

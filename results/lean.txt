@@ -1,0 +1,44 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking Pivot
+checking Moments
+checking Fusion
+checking Local
+checking Blocks
+checking Transfer
+'Menu.topK' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking TV
+'Menu.ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Power
+'Menu.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Two
+'Menu.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Witness
+'Menu.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.twoGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.three_leader_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Lower
+'Menu.Example.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.Example.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Ranges
+'Menu.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Dual
+'Menu.dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Triples
+'Menu.pair_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.pair_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Batches
+'Menu.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.batch_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Rigidity
+'Menu.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Five
+'Menu.five_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.five_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Menu.five_slope' depends on axioms: [propext, Classical.choice, Quot.sound]

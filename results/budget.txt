@@ -1,0 +1,20 @@
+keys gap / uniform / short 29.0000000 29.0000000 20.0000000
+mass gap / uniform / short 0.7510883 0.7433093 0.7241154
+  paired differences across cells 0.008822 0.008822 0.011521 0.011521 0.007227 0.007227 0.003547 0.003547
+relative_output gap / uniform / short 0.2402336 0.2506325 0.2683754
+nll gap / uniform / short 3.5517104 3.5542925 3.5547294
+  paired differences across cells -0.009453 -0.009453 -0.001664 -0.001664 1.4e-05 1.4e-05 0.000775 0.000775
+hit gap / uniform / short 0.3333333 0.3346354 0.3333333
+max absolute anchor vs full regret difference 0.0
+regret by gap half, split at .02
+False 66 0.12458178610242988
+True 126 0.13030893652932998
+fixed vs mass-corrected
+0.0009088712556492165
+short TV 0.5252531004697358
+jump TV 0.5454353429260356
+long TV 0.4025234608179065
+sample TV 0.44210054149267625
+fixed TV 0.54201054672951
+corrected TV 0.44086204952624936
+compress TV 0.616928329734772

@@ -1,0 +1,6 @@
+Pair-only failure, loss 1/14
+Heterogeneous n=11 m=10: max TV 0.599403625 loss 0.20990967
+heads 2 pivot ranks [1, 2, 3, 3, 3, 3, 3, 3]
+heads 3 pivot ranks [1, 3, 4, 4, 4, 4, 4, 4]
+heads 4 pivot ranks [1, 4, 5, 5, 5, 5, 5, 5]
+All moment checks passed.

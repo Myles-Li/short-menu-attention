@@ -1,0 +1,21 @@
+Deterministic book cases after checking seed equality: 96
+Threshold for mass and NLL differences: 1e-07
+jump minus short
+mass change / NLL lower, tied, higher
+higher 21 0 15
+tied 0 23 0
+lower 18 0 19
+top-one hit gained, unchanged, lost 0 95 1
+mean mass change, mean NLL change (nats) 0.0236190 -0.0023086
+oracle minus short
+mass change / NLL lower, tied, higher
+higher 59 0 36
+tied 0 1 0
+lower 0 0 0
+top-one hit gained, unchanged, lost 0 96 0
+mean mass change, mean NLL change (nats) 0.1283402 -0.0524782
+jump minus short: cell, mass change, mass change omitting cell, hit count change
+pythia 256 0.0911598 0.0011054 -1
+pythia 1024 0.0041556 0.0301068 0
+smol 256 -0.0006724 0.0317161 0
+smol 1024 -0.0001672 0.0315477 0

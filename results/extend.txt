@@ -1,0 +1,4 @@
+book 16 avg held TV, full TV, top-8 loss 0.14026532 0.32991229 0.04631866 flips 10 max grad 1.08686e-07 converged 18 of 18
+book 64 avg held TV, full TV, top-8 loss 0.12891432 0.16725573 0.01195638 flips 3 max grad 2.61748e-07 converged 17 of 18
+random 16 avg held TV, full TV, top-8 loss 0.14131352 0.26647766 0.02227697 flips 8 max grad 7.6984e-08 converged 18 of 18
+random 64 avg held TV, full TV, top-8 loss 0.11329732 0.13437871 0.00942650 flips 2 max grad 1.74268e-07 converged 18 of 18
