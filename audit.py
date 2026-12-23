@@ -11,7 +11,7 @@ def check_manifest():
         assert path not in paths and path!="SHA256SUMS",path
         paths.add(path)
         assert sha(path)==code, path
-    assert len(paths)==52 and {"paper.pdf","paper.typ","audit.py","results/rows.csv"}<=paths
+    assert len(paths)==59 and {"paper.pdf","paper.tex","paper.typ","build.py","check_pdf.py","fetch_style.py","audit.py","results/rows.csv"}<=paths
     print(len(paths),"artifact digests verified")
 def compare(cmd,report):
     actual=subprocess.check_output([sys.executable,"-B",*cmd.split()],text=True)

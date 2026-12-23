@@ -2,9 +2,9 @@
 
 When several attention heads prefer different passages, adding ordinary words can change which passage wins. Can a cheaper scorer that agrees on every short list be trusted on the full document?
 
-This repository gives a sharp worst-case answer for **fixed positive scores**. Each head normalizes on the offered items before the teacher averages. A single student score vector normalizes once. The decision loss is the teacher probability missed by the student's list compared with the best list of the same size.
+For **fixed positive scores**, we give a sharp bound on the probability a selector can miss, even when heads coincide. A hidden winner is possible in much broader choice models. Here a fixed number of Luce heads limits how much the error can grow. Each head normalizes on the offered items before the teacher averages. A single student score vector normalizes once. The decision loss is the teacher probability missed by the student's list compared with the best list of the same size.
 
-[English paper](paper.pdf) · [Typst source](paper.typ) · [Lean upper bound](Power.lean) · [Lean matching family](Lower.lean) · [Results](results/summary.txt)
+[English paper](paper.pdf) · [LaTeX source](paper.tex) · [Build the paper](BUILD.md) · [Lean upper bound](Power.lean) · [Lean matching family](Lower.lean) · [Results](results/summary.txt)
 
 **An example.** Two passages compete for one slot among 32,770 positions. The teacher and student differ by less than 0.68 percentage points in total variation on every list of up to 65 positions. On the full list the student chooses the wrong passage and loses 14.74 percentage points of teacher probability. The largest short-list error appears when one of the two passages is removed. Section 1 gives the scores and [check.py](check.py) verifies the example exactly.
 
@@ -17,6 +17,8 @@ Write L = n/m and let e be the maximum total variation error on *all* nonempty m
 - The seven-head, four-slot example reaches 3/2. Some finer fixed-slot rates remain open. With H = 5 and k = 3 the exponent lies between 4/3 and 3/2. The obstruction in Section 10.4 concerns one construction.
 - Generic identification, hidden winners in random utility models, barycentric spanners and position jumps are prior work. See Sections 5 and 13 for the relationship to [Suleymanov](https://arxiv.org/abs/2612.24954), [Chierichetti et al.](https://doi.org/10.1093/pnasnexus/pgag122) and other sources. Our focus is the uniform decision loss near agreement with a single rule. No priority claim is intended.
 
+**Version 1.0.1** brings the complete article into the JMLR preprint format and adds a checked LaTeX build. The mathematical results, Lean files and experimental records are unchanged. The [v1.0.0 edition](https://github.com/Myles-Li/short-menu-attention/tree/v1.0.0) and its [Typst source](paper.typ) remain available.
+
 ## Reproduce the numerical checks offline
 
 Start in the extracted root. The archived measurements, exact rational examples and algebraic-number checks need only Python 3.13 and the standard library. Leave assertions enabled.
@@ -25,7 +27,7 @@ Start in the extracted root. The archived measurements, exact rational examples 
 python -B audit.py
 ```
 
-The audit verifies all 52 digests in SHA256SUMS, the reports below and all 4,320 selection records. Use a Git checkout or the repository archive to preserve the original file contents. It never fetches a model. For a separate check use the associated script.
+The audit verifies all 59 digests in SHA256SUMS, the reports below and all 4,320 selection records. Use a Git checkout or the repository archive to preserve the original file contents. It never fetches a model. For a separate check use the associated script.
 
 | Command | Contents |
 | --- | --- |
@@ -53,10 +55,14 @@ The script runs Lean directly in dependency order with two threads and warnings 
 
 ## Rebuild the paper
 
-```sh
-python -m pip install typst==0.15.2
-python -B -c "import typst; typst.compile('paper.typ',output='rebuilt.pdf',ignore_system_fonts=True)"
-```
+Use Tectonic 0.17.0 and Python 3.11 or newer. The [build notes](BUILD.md) give the pinned upstream style, integrity check, offline option and earlier edition. This is an independent preprint.
+
+~~~sh
+python -m pip install -r requirements-paper.txt
+python -B fetch_style.py
+python -B build.py paper.tex --output rebuilt.pdf
+python -B check_pdf.py rebuilt.pdf
+~~~
 
 ## Optional CPU experiments
 
@@ -94,9 +100,10 @@ The low-gap expansion rule used 29 keys on average versus 20 for the short basel
 
 ## Attribution and licenses
 
-Version 1.0, December 2026. Cite *From short menus to top-k attention in long contexts*, Short Menu Attention contributors, version 1.0. Link to the copy used and the applicable license, preserve notices and state any changes. AI assistance was used in the research, drafting, code and verification.
+Version 1.0.1, December 2026. Cite *From short menus to top-k attention in long contexts*, Short Menu Attention contributors, [version 1.0.1](https://github.com/Myles-Li/short-menu-attention/tree/v1.0.1). Link to the copy used and the applicable license, preserve notices and state any changes. AI assistance was used in the research, drafting, code and verification.
 
-- Original Python, Lean and shell sources, lakefile.toml, lean-toolchain, requirements.txt, .gitattributes and .gitignore use the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions.
-- Original text, tables, Typst manuscript, article, documentation and the presentation of results where rights apply use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No extra restrictions are asserted over numerical facts. SHA256SUMS is an integrity index.
-- The layout adapts the [bounded-training-targets Typst design](https://github.com/Myles-Li/bounded-training-targets/blob/main/paper.typ) from *How much can a training target reveal about a hidden permutation?*, version 1.0.1, under CC BY 4.0. Running titles, text, equations and tables have changed.
-- References, tool output, dependencies and embedded font subsets retain their own terms. See [Typst asset notices](https://github.com/typst/typst-assets/blob/main/NOTICE) and [Libertinus](https://github.com/alerque/libertinus). This package distributes no third-party papers, proof libraries, weights or books. Consult [EleutherAI](https://huggingface.co/EleutherAI/pythia-14m), [Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) and [Project Gutenberg](https://www.gutenberg.org/policy/license.html) for their terms.
+- Original research Python sources, fetch_style.py, Lean and shell sources, lakefile.toml, lean-toolchain, requirements.txt, requirements-paper.txt, .gitattributes and .gitignore use the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions.
+- The AI4Math starter, build.py and check_pdf.py use the [separate MIT notice](STYLE-LICENSE). The build helper sets the default date for this edition. The unmodified [JMLR style](https://github.com/JmlrOrg/jmlr-style-file/blob/f413f638b407af76074813f8f88a82a7a5a81e9d/jmlr2e.sty) is obtained separately and retains its own notices.
+- Original text, tables, LaTeX and Typst manuscript content, article, documentation and the presentation of results where rights apply use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No extra restrictions are asserted over numerical facts. SHA256SUMS is an integrity index.
+- The earlier Typst layout adapts the [bounded-training-targets Typst design](https://github.com/Myles-Li/bounded-training-targets/blob/main/paper.typ) from *How much can a training target reveal about a hidden permutation?*, version 1.0.1, under CC BY 4.0. Running titles, text, equations and tables have changed.
+- References, tool output, dependencies and embedded font subsets retain their own terms. For the earlier edition see [Typst asset notices](https://github.com/typst/typst-assets/blob/main/NOTICE) and [Libertinus](https://github.com/alerque/libertinus). This package distributes no third-party papers, proof libraries, weights or books. Consult [EleutherAI](https://huggingface.co/EleutherAI/pythia-14m), [Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) and [Project Gutenberg](https://www.gutenberg.org/policy/license.html) for their terms.
